@@ -1,0 +1,203 @@
+{\rtf1\ansi\ansicpg950\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset136 PingFangTC-Regular;\f2\fnil\fcharset0 AppleColorEmoji;
+}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 import streamlit as st\
+import pandas as pd\
+\
+# 1. 
+\f1 \'b3\'5d\'a9\'77\'bc\'fa\'aa\'f7\'af\'c5\'b6\'5a\'aa\'ed
+\f0  (
+\f1 \'ae\'da\'be\'da\'b9\'cf\'a4\'40\'a4\'ba\'ae\'65
+\f0 )\
+bonus_table = \{\
+    8: 3260, 9: 11860, 10: 20460, 11: 29060, 12: 37660,\
+    13: 46260, 14: 54860, 15: 63460, 16: 72060, 17: 80660,\
+    18: 89260, 19: 97860, 20: 106460\
+\}\
+\
+def calculate_bonus(enrollment):\
+    # 
+\f1 \'a7\'e4\'a5\'58\'b9\'ef\'c0\'b3\'aa\'ba\'a4\'48\'bc\'c6\'bc\'fa\'aa\'f7
+\f0  (
+\f1 \'a8\'fa\'a4\'70\'a9\'f3\'b5\'a5\'a9\'f3\'a5\'d8\'ab\'65\'a4\'48\'bc\'c6\'aa\'ba\'b3\'cc\'a4\'6a\'af\'c5\'b6\'5a
+\f0 )\
+    keys = sorted([k for k in bonus_table.keys() if k <= enrollment])\
+    return bonus_table[keys[-1]] if keys else 0\
+\
+# --- 
+\f1 \'ba\'f4\'ad\'b6\'a4\'b6\'ad\'b1\'b3\'5d\'ad\'70
+\f0  ---\
+st.set_page_config(page_title="
+\f1 \'a9\'db\'a5\'cd\'bc\'fa\'aa\'f7\'b9\'ea\'ae\'c9\'bb\'f6\'aa\'ed\'aa\'4f
+\f0 ", layout="wide")\
+st.title("
+\f2 \uc0\u55357 \u56960 
+\f0  
+\f1 \'a9\'db\'a5\'cd\'b6\'69\'ab\'d7\'bb\'50\'bc\'fa\'aa\'f7\'ad\'70\'ba\'e2\'bb\'f6\'aa\'ed\'aa\'4f
+\f0 ")\
+\
+# 
+\f1 \'b0\'bc\'c3\'e4\'c4\'e6\'bf\'e9\'a4\'4a
+\f0 \
+st.sidebar.header("
+\f1 \'bc\'c6\'be\'da\'bf\'e9\'a4\'4a
+\f0 ")\
+current_enroll = st.sidebar.number_input("
+\f1 \'a5\'d8\'ab\'65\'c1\'60\'b3\'f8\'a6\'57\'a4\'48\'bc\'c6
+\f0 ", min_value=0, max_value=50, value=13)\
+target_enroll = 20 # 
+\f1 \'b0\'b2\'b3\'5d\'a5\'d8\'bc\'d0\'ac\'4f
+\f0 20
+\f1 \'a4\'48
+\f0 \
+\
+# 
+\f1 \'b7\'7e\'b0\'c8\'b7\'7e\'c1\'5a\'bf\'e9\'a4\'4a
+\f0  (
+\f1 \'b9\'ef\'c0\'b3\'b9\'cf\'a4\'47\'aa\'ba\'a4\'f1\'a8\'d2\'ad\'70\'ba\'e2
+\f0 )\
+sales_a_count = st.sidebar.number_input("
+\f1 \'b7\'7e\'b0\'c8\'a5\'d2
+\f0  
+\f1 \'a9\'db\'a5\'cd\'a4\'48\'bc\'c6
+\f0 ", min_value=0, value=7)\
+sales_b_count = st.sidebar.number_input("
+\f1 \'b7\'7e\'b0\'c8\'a4\'41
+\f0  
+\f1 \'a9\'db\'a5\'cd\'a4\'48\'bc\'c6
+\f0 ", min_value=0, value=6)\
+\
+# --- 
+\f1 \'ae\'d6\'a4\'df\'c5\'de\'bf\'e8\'ad\'70\'ba\'e2
+\f0  ---\
+total_income = calculate_bonus(current_enroll) # 
+\f1 \'a6\'b9\'b3\'42\'b1\'4e\'b9\'cf\'a4\'40\'aa\'ba\'bc\'fa\'aa\'f7\'bc\'c6\'c3\'42\'b5\'f8\'ac\'b0\'a4\'bd\'a6\'a1\'a4\'a4\'aa\'ba\'a1\'75\'b2\'62\'a6\'ac\'a4\'4a\'a1\'76
+\f0 \
+bonus_pool = total_income * 0.4 # 
+\f1 \'b9\'cf\'a4\'47\'a4\'bd\'a6\'a1\'a4\'a4\'ac\'d2\'a6\'b3\'a5\'58\'b2\'7b\'aa\'ba
+\f0  * 40% 
+\f1 \'b0\'f2\'bc\'c6
+\f0 \
+\
+# 
+\f1 \'ad\'70\'ba\'e2\'a6\'55\'ad\'fb\'bc\'fa\'aa\'f7
+\f0 \
+# 
+\f1 \'b7\'7e\'b0\'c8\'a5\'d2
+\f0  = 
+\f1 \'b2\'62\'a6\'ac\'a4\'4a
+\f0  * (
+\f1 \'ad\'d3\'a4\'48\'b7\'7e\'c1\'5a
+\f0 /
+\f1 \'c1\'60\'b7\'7e\'c1\'5a
+\f0 ) * 40% * 60%\
+share_a = total_income * (sales_a_count / current_enroll) * 0.4 * 0.6 if current_enroll > 0 else 0\
+# 
+\f1 \'b7\'7e\'b0\'c8\'a4\'41
+\f0  = 
+\f1 \'b2\'62\'a6\'ac\'a4\'4a
+\f0  * (
+\f1 \'ad\'d3\'a4\'48\'b7\'7e\'c1\'5a
+\f0 /
+\f1 \'c1\'60\'b7\'7e\'c1\'5a
+\f0 ) * 40% * 60%\
+share_b = total_income * (sales_b_count / current_enroll) * 0.4 * 0.6 if current_enroll > 0 else 0\
+# 
+\f1 \'a5\'44\'ba\'de
+\f0  = 
+\f1 \'b2\'62\'a6\'ac\'a4\'4a
+\f0  * 40% * 20%\
+share_manager = total_income * 0.4 * 0.2\
+# 
+\f1 \'a6\'e6\'ac\'46
+\f0  = 
+\f1 \'b2\'62\'a6\'ac\'a4\'4a
+\f0  * 40% * 20%\
+share_admin = total_income * 0.4 * 0.2\
+\
+# --- 
+\f1 \'bb\'f6\'aa\'ed\'aa\'4f\'a7\'65\'b2\'7b
+\f0  ---\
+col1, col2, col3 = st.columns(3)\
+col1.metric("
+\f1 \'a5\'d8\'ab\'65\'b3\'f8\'a6\'57\'a4\'48\'bc\'c6
+\f0 ", f"\{current_enroll\} 
+\f1 \'a4\'48
+\f0 ")\
+col2.metric("
+\f1 \'b7\'ed\'ab\'65\'bc\'fa\'aa\'f7\'c1\'60\'c3\'42
+\f0  (100%)", f"$\{total_income:,.0f\}")\
+col3.metric("
+\f1 \'ab\'dd\'a4\'c0\'b0\'74\'bc\'fa\'aa\'f7\'a6\'c0
+\f0  (40%)", f"$\{bonus_pool:,.0f\}")\
+\
+st.divider()\
+\
+# 
+\f1 \'a9\'db\'a5\'cd\'b6\'69\'ab\'d7\'b1\'f8
+\f0 \
+progress = min(current_enroll / target_enroll, 1.0)\
+st.subheader(f"
+\f2 \uc0\u55356 \u57263 
+\f0  
+\f1 \'a9\'db\'a5\'cd\'b6\'69\'ab\'d7
+\f0 : \{current_enroll\} / \{target_enroll\}")\
+st.progress(progress)\
+\
+# 
+\f1 \'bc\'fa\'aa\'f7\'a4\'c0\'b0\'74\'aa\'ed\'ae\'e6
+\f0 \
+st.subheader("
+\f2 \uc0\u55357 \u56496 
+\f0  
+\f1 \'b9\'ce\'b6\'a4\'bc\'fa\'aa\'f7\'a4\'c0\'b0\'74\'a9\'fa\'b2\'d3
+\f0 ")\
+data = \{\
+    "
+\f1 \'a6\'a8\'ad\'fb
+\f0 ": ["
+\f1 \'b7\'7e\'b0\'c8\'a5\'d2
+\f0  (60% of Pool)", "
+\f1 \'b7\'7e\'b0\'c8\'a4\'41
+\f0  (60% of Pool)", "
+\f1 \'a5\'44\'ba\'de
+\f0  (20% of Pool)", "
+\f1 \'a6\'e6\'ac\'46
+\f0  (20% of Pool)"],\
+    "
+\f1 \'a4\'c0\'b0\'74\'aa\'f7\'c3\'42
+\f0 ": [share_a, share_b, share_manager, share_admin],\
+    "
+\f1 \'ad\'70\'ba\'e2\'a4\'f1\'a8\'d2\'bb\'a1\'a9\'fa
+\f0 ": ["(
+\f1 \'ad\'d3\'a4\'48\'b7\'7e\'c1\'5a
+\f0 /
+\f1 \'c1\'60\'b7\'7e\'c1\'5a
+\f0 ) * 40% * 60%", "(
+\f1 \'ad\'d3\'a4\'48\'b7\'7e\'c1\'5a
+\f0 /
+\f1 \'c1\'60\'b7\'7e\'c1\'5a
+\f0 ) * 40% * 60%", "40% * 20%", "40% * 20%"]\
+\}\
+df = pd.DataFrame(data)\
+df["
+\f1 \'a4\'c0\'b0\'74\'aa\'f7\'c3\'42
+\f0 "] = df["
+\f1 \'a4\'c0\'b0\'74\'aa\'f7\'c3\'42
+\f0 "].map("$\{:,.0f\}".format)\
+st.table(df)\
+\
+st.info("
+\f2 \uc0\u55357 \u56481 
+\f0  
+\f1 \'b5\'f9\'a1\'47\'a5\'bb\'ad\'70\'ba\'e2\'be\'f7\'a8\'cc\'be\'da\'b1\'7a\'b4\'a3\'a8\'d1\'aa\'ba\'b9\'cf\'a4\'47\'a4\'bd\'a6\'a1\'a1\'47\'bc\'fa\'aa\'f7
+\f0  = 
+\f1 \'b2\'62\'a6\'ac\'a4\'4a
+\f0  * 40% * 
+\f1 \'a4\'c0\'b0\'74\'a4\'f1\'b2\'76\'b6\'69\'a6\'e6\'b9\'42\'ba\'e2\'a1\'43
+\f0 ")}
