@@ -1,0 +1,237 @@
+import React, { useState } from 'react';
+import { 
+  DollarSign, 
+  Users, 
+  TrendingUp, 
+  AlertCircle, 
+  Info, 
+  CheckCircle, 
+  Briefcase, 
+  Award,
+  BarChart3
+} from 'lucide-react';
+
+const netIncomeTable = {
+  8: 8150,
+  9: 29650,
+  10: 51150,
+  11: 72650,
+  12: 94150,
+  13: 115650,
+  14: 137150,
+  15: 158650,
+  16: 180150,
+  17: 201650,
+  18: 223150,
+  19: 244650,
+  20: 266150,
+};
+
+export default function BonusDashboard() {
+  // 狀態管理 (對應 Streamlit 的 sidebar inputs)
+  const [totalNum, setTotalNum] = useState(18);
+  const [salesA, setSalesA] = useState(10);
+  const [salesB, setSalesB] = useState(8);
+
+  // 計算邏輯
+  const keys = Object.keys(netIncomeTable).map(Number).sort((a, b) => a - b);
+  const validKeys = keys.filter(k => k <= totalNum);
+  const netIncome = validKeys.length > 0 ? netIncomeTable[validKeys[validKeys.length - 1]] : 0;
+  
+  const fullBonus = netIncome * 0.4;
+  
+  let shareSa = 0;
+  let shareSb = 0;
+  if (totalNum > 0) {
+    shareSa = fullBonus * (salesA / totalNum) * 0.6;
+    shareSb = fullBonus * (salesB / totalNum) * 0.6;
+  }
+
+  const shareMg = fullBonus * 0.2;
+  const shareAd1 = fullBonus * 0.1;
+  const shareAd2 = fullBonus * 0.1;
+  const salesTotal = salesA + salesB;
+
+  const totalAllocated = shareSa + shareSb + shareAd1 + shareAd2 + shareMg;
+
+  // 輔助函數：格式化貨幣
+  const formatCurrency = (amount) => {
+    return new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', maximumFractionDigits: 0 }).format(amount);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans text-slate-800">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-6">
+        
+        {/* 左側邊欄 (數據輸入) */}
+        <div className="w-full md:w-1/3 space-y-6">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <div className="flex items-center gap-2 mb-6 pb-4 border-b border-slate-100">
+              <BarChart3 className="text-blue-600" size={24} />
+              <h2 className="text-xl font-bold text-slate-800">數據輸入</h2>
+            </div>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">本月總招生人數</label>
+                <input 
+                  type="number" 
+                  min="0"
+                  value={totalNum} 
+                  onChange={(e) => setTotalNum(parseInt(e.target.value) || 0)}
+                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                />
+              </div>
+              
+              <div className="pt-4 border-t border-slate-100">
+                <h3 className="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                  <Users size={16} className="text-slate-500"/>
+                  業務組個人招生數
+                </h3>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-600 mb-1">業務甲 (人數)</label>
+                    <input 
+                      type="number" 
+                      min="0"
+                      value={salesA} 
+                      onChange={(e) => setSalesA(parseInt(e.target.value) || 0)}
+                      className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-600 mb-1">業務乙 (人數)</label>
+                    <input 
+                      type="number" 
+                      min="0"
+                      value={salesB} 
+                      onChange={(e) => setSalesB(parseInt(e.target.value) || 0)}
+                      className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 右側主內容 (儀表板) */}
+        <div className="w-full md:w-2/3 space-y-6">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h1 className="text-2xl md:text-3xl font-bold text-slate-800 flex items-center gap-3 mb-6">
+              <span className="text-yellow-500 text-3xl">💰</span> 團隊招生獎金儀表板
+            </h1>
+            
+            {/* 核心指標 */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              <div className="bg-blue-50 p-5 rounded-xl border border-blue-100 flex flex-col justify-center">
+                <span className="text-sm font-medium text-blue-600 mb-1">淨收入</span>
+                <span className="text-3xl font-bold text-blue-900">{formatCurrency(netIncome)}</span>
+              </div>
+              <div className="bg-emerald-50 p-5 rounded-xl border border-emerald-100 flex flex-col justify-center">
+                <span className="text-sm font-medium text-emerald-600 mb-1">應分配總獎金 (40%)</span>
+                <span className="text-3xl font-bold text-emerald-900">{formatCurrency(fullBonus)}</span>
+              </div>
+            </div>
+
+            {/* 進度條 */}
+            <div className="mb-8">
+              <div className="flex justify-between items-end mb-2">
+                <span className="text-sm font-bold text-slate-700 flex items-center gap-2">
+                  <span>🎯</span> 滿班進度
+                </span>
+                <span className="text-sm font-medium text-slate-600">{totalNum} / 20</span>
+              </div>
+              <div className="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                <div 
+                  className="bg-blue-500 h-3 rounded-full transition-all duration-500 ease-out"
+                  style={{ width: `${Math.min((totalNum / 20) * 100, 100)}%` }}
+                ></div>
+              </div>
+            </div>
+
+            {/* 提示訊息 */}
+            <div className="space-y-3 mb-8">
+              {salesTotal > totalNum && (
+                <div className="flex items-start gap-3 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200">
+                  <AlertCircle className="shrink-0 mt-0.5" size={18} />
+                  <p className="text-sm font-medium">業務甲與業務乙招生總數不可超過本月總招生人數。</p>
+                </div>
+              )}
+              {totalNum < 8 && (
+                <div className="flex items-start gap-3 p-4 bg-blue-50 text-blue-700 rounded-xl border border-blue-200">
+                  <Info className="shrink-0 mt-0.5" size={18} />
+                  <p className="text-sm font-medium">目前級距表從 8 人起算，8 人以下視為未成班，因此淨收入與獎金為 0。</p>
+                </div>
+              )}
+            </div>
+
+            {/* 分配明細 */}
+            <div>
+              <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 border-b border-slate-100 pb-2">
+                📋 分配明細
+              </h3>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                {/* 業務組 */}
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <div className="flex items-center gap-2 text-slate-800 font-bold mb-3">
+                    <TrendingUp size={18} className="text-blue-500" />
+                    業務組 (60%)
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center bg-white p-2 px-3 rounded-lg border border-slate-100 shadow-sm">
+                      <span className="text-sm text-slate-600">業務甲</span>
+                      <span className="font-bold text-slate-800">{formatCurrency(shareSa)}</span>
+                    </div>
+                    <div className="flex justify-between items-center bg-white p-2 px-3 rounded-lg border border-slate-100 shadow-sm">
+                      <span className="text-sm text-slate-600">業務乙</span>
+                      <span className="font-bold text-slate-800">{formatCurrency(shareSb)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 行政組 */}
+                <div className="bg-emerald-50/50 p-4 rounded-xl border border-emerald-100">
+                  <div className="flex items-center gap-2 text-emerald-800 font-bold mb-3">
+                    <CheckCircle size={18} className="text-emerald-500" />
+                    行政組 (20%)
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center bg-white p-2 px-3 rounded-lg border border-emerald-50 shadow-sm">
+                      <span className="text-sm text-emerald-700">行政人員一</span>
+                      <span className="font-bold text-emerald-900">{formatCurrency(shareAd1)}</span>
+                    </div>
+                    <div className="flex justify-between items-center bg-white p-2 px-3 rounded-lg border border-emerald-50 shadow-sm">
+                      <span className="text-sm text-emerald-700">行政人員二</span>
+                      <span className="font-bold text-emerald-900">{formatCurrency(shareAd2)}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 主管層 */}
+              <div className="bg-amber-50 p-4 rounded-xl border border-amber-200 mb-6">
+                <div className="flex items-center gap-2 text-amber-800 font-bold mb-2">
+                  <Award size={18} className="text-amber-500" />
+                  主管層 (20%)
+                </div>
+                <div className="flex justify-between items-center bg-white p-3 px-4 rounded-lg border border-amber-100 shadow-sm">
+                  <span className="text-sm text-amber-700 font-medium">主管獎金</span>
+                  <span className="font-bold text-amber-900 text-lg">{formatCurrency(shareMg)}</span>
+                </div>
+              </div>
+
+              {/* 驗證加總 */}
+              <div className="pt-4 border-t border-slate-100 flex justify-end text-sm text-slate-500">
+                <span>數據驗證加總：<strong className="text-slate-700">{formatCurrency(totalAllocated)}</strong></span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
